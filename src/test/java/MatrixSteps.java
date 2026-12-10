@@ -15,11 +15,12 @@ import static org.junit.Assert.assertEquals;
 
 public class MatrixSteps {
     double det ;
+    Matrix transposeMatrix ;
     Matrix mat;
 
     @Given("I have A Matrix")
     public void iHaveAMatrix() {
-         mat=new Matrix();
+        mat=new Matrix();
     }
 
     @When("I compute determinant of")
@@ -43,6 +44,42 @@ public class MatrixSteps {
         Assert.assertEquals(arg0,det,0);
 
     }
+
+
+    @When("I compute transpose of")
+    public void iComputeTransposeOf(DataTable table) throws NoSquareException {
+        double [][] data = new double[3][2];
+        List<Map<String, Double>> rows = table.asMaps(String.class, Double.class);
+        int i =0;
+        for (Map<String, Double> columns : rows){
+            int j =0;
+            data[i][j]= columns.get("col1");
+            data[i][j+1] = columns.get("col2");
+            i=i+1;
+        }
+        mat.setData(data);
+        transposeMatrix = MatrixMathematics.transpose(mat);
+    }
+
+    @Then("The result of transpose is")
+    public void iFindAsTransposeResult(DataTable table) {
+        double [][] data = new double[2][3];
+        List<Map<String, Double>> rows = table.asMaps(String.class, Double.class);
+        int i =0;
+        for (Map<String, Double> columns : rows){
+            int j =0;
+            data[i][j]= columns.get("col1");
+            data[i][j+1] = columns.get("col2");
+            data[i][j+2]= columns.get("col3");
+            i=i+1;
+        }
+        Matrix result = new Matrix() ;
+        result.setData(data);
+        assertEquals(result,transposeMatrix);
+
+
+    }
+
 
 }
 
